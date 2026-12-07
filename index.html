@@ -2605,19 +2605,6 @@
               <button type="button" class="copy-chip" data-copy="+55 63 99257-7413">⎘ +55 (63) 99257-7413</button>
             </div>
 
-            <div class="contact-form-wrap">
-              <form id="contactForm" action="https://formspree.io/f/SEU_ID_AQUI" method="POST" class="contact-form">
-                <div class="form-row">
-                  <input type="text" name="nome" placeholder="Seu nome" required>
-                  <input type="email" name="email" placeholder="Seu e-mail" required>
-                </div>
-                <input type="text" name="empresa" placeholder="Empresa (opcional)">
-                <textarea name="mensagem" rows="3" placeholder="Como posso ajudar?" required></textarea>
-                <button type="submit" class="btn primary magnetic" id="formSubmitBtn">Enviar mensagem →</button>
-                <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
-              </form>
-            </div>
-
           </div>
         </div>
       </div>
@@ -3032,45 +3019,6 @@
           for (var c = 0; c < counters.length; c++) counterIO.observe(counters[c]);
         } else {
           for (var c2 = 0; c2 < counters.length; c2++) counters[c2].textContent = counters[c2].dataset.target;
-        }
-
-        var contactForm = document.getElementById('contactForm');
-        var formStatus = document.getElementById('formStatus');
-        var formSubmitBtn = document.getElementById('formSubmitBtn');
-        if (contactForm && formStatus && formSubmitBtn) {
-          contactForm.addEventListener('submit', function (e) {
-            e.preventDefault();
-            var action = contactForm.getAttribute('action') || '';
-            if (action.indexOf('SEU_ID_AQUI') !== -1) {
-              formStatus.className = 'form-status err';
-              formStatus.textContent = '// configure o ID do Formspree no atributo action do formulário ou envie pelo WhatsApp/e-mail acima.';
-              return;
-            }
-            formSubmitBtn.disabled = true;
-            formSubmitBtn.textContent = 'Enviando...';
-            formStatus.textContent = '';
-
-            fetch(action, {
-              method: 'POST',
-              body: new FormData(contactForm),
-              headers: { 'Accept': 'application/json' }
-            }).then(function (res) {
-              if (res.ok) {
-                formStatus.className = 'form-status ok';
-                formStatus.textContent = '// mensagem enviada com sucesso. Obrigado pelo contato!';
-                contactForm.reset();
-              } else {
-                formStatus.className = 'form-status err';
-                formStatus.textContent = '// erro ao enviar. Tente novamente ou chame no WhatsApp.';
-              }
-            }).catch(function () {
-              formStatus.className = 'form-status err';
-              formStatus.textContent = '// falha de conexão. Utilize o WhatsApp ou e-mail direto.';
-            }).finally(function () {
-              formSubmitBtn.disabled = false;
-              formSubmitBtn.textContent = 'Enviar mensagem →';
-            });
-          });
         }
 
         if (document.readyState === 'loading') {
