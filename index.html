@@ -1684,26 +1684,55 @@
       padding: 3px 8px;
     }
 
+    /* PROJETOS
+       As 3 fotos da seção têm proporções muito distintas:
+       gerador 1.78 (paisagem) · antena 0.56 (retrato) · modulo 0.70 (retrato).
+       Com object-fit:cover em 200px, o card (ratio ~1.86) cortava ~70%
+       das fotos retrato. Agora: fundo desfocado da própria foto (--img)
+       + imagem inteira via contain, sem perder nenhum trecho. */
     .proj-visual {
-      height: 200px;
+      height: 250px;
       background: var(--bg-elev);
       position: relative;
       overflow: hidden;
       border-bottom: 1px solid var(--line);
     }
 
+    .proj-visual::before {
+      content: "";
+      position: absolute;
+      inset: -12%;
+      background: var(--img) center / cover no-repeat;
+      filter: blur(26px) grayscale(.35) brightness(.95) saturate(1.1);
+      transform: scale(1.15);
+      opacity: .85;
+      transition: filter .5s, opacity .5s;
+      pointer-events: none;
+    }
+
     .proj-visual img {
+      position: relative;
+      z-index: 1;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      filter: grayscale(1) contrast(1.1);
+      object-fit: contain;
+      filter: grayscale(1) contrast(1.08);
       transition: filter .5s, transform .5s;
       display: block;
     }
 
+    .proj-visual .img-fallback {
+      z-index: 2;
+    }
+
     .proj:hover .proj-visual img {
       filter: grayscale(0);
-      transform: scale(1.05);
+      transform: scale(1.03);
+    }
+
+    .proj:hover .proj-visual::before {
+      filter: blur(18px) grayscale(0) brightness(1.05) saturate(1.2);
+      opacity: .95;
     }
 
     .proj-visual svg {
@@ -2491,7 +2520,7 @@
             class="sec-line"></span></div>
         <div class="proj-grid">
           <article class="proj reveal">
-            <div class="proj-visual">
+            <div class="proj-visual" style="--img:url('foto-gerador.png')">
               <img src="foto-gerador.png" alt="Infraestrutura de energia em site isolado" loading="lazy"
                 onerror="this.style.display='none'; this.nextElementSibling.classList.add('visible');">
               <div class="img-fallback">[ENERGIA &amp; INFRA]<br><span>foto-gerador.png</span></div>
@@ -2509,7 +2538,7 @@
           </article>
 
           <article class="proj reveal">
-            <div class="proj-visual">
+            <div class="proj-visual" style="--img:url('foto-antena.png')">
               <img src="foto-antena.png" alt="Antena de telecomunicações" loading="lazy"
                 onerror="this.style.display='none'; this.nextElementSibling.classList.add('visible');">
               <div class="img-fallback">[RF &amp; CAMPO]<br><span>foto-antena.png</span></div>
@@ -2526,7 +2555,7 @@
           </article>
 
           <article class="proj reveal">
-            <div class="proj-visual">
+            <div class="proj-visual" style="--img:url('foto-modulo.png')">
               <img src="foto-modulo.png" alt="Modernização SRAN Claro LTE + upgrade de radioenlaces" loading="lazy"
                 onerror="this.style.display='none'; this.nextElementSibling.classList.add('visible');">
               <div class="img-fallback">[RF &amp; CAMPO]<br><span>foto-modulo.png</span></div>
@@ -2626,7 +2655,7 @@
         <div class="proj-grid">
 
           <article class="proj reveal">
-            <div class="proj-visual">
+            <div class="proj-visual" style="--img:url('foto-gerador.png')">
               <img src="foto-gerador.png" alt="Infraestrutura de energia em site isolado" loading="lazy"
                 onerror="this.style.display='none'; this.nextElementSibling.classList.add('visible');">
               <div class="img-fallback">[ENERGIA &amp; INFRA]<br><span>foto-gerador.png</span></div>
@@ -2644,7 +2673,7 @@
           </article>
 
           <article class="proj reveal">
-            <div class="proj-visual">
+            <div class="proj-visual" style="--img:url('foto-antena.png')">
               <img src="foto-antena.png" alt="Antena de telecomunicações" loading="lazy"
                 onerror="this.style.display='none'; this.nextElementSibling.classList.add('visible');">
               <div class="img-fallback">[RF &amp; CAMPO]<br><span>foto-antena.png</span></div>
@@ -2661,7 +2690,7 @@
           </article>
 
           <article class="proj reveal">
-            <div class="proj-visual">
+            <div class="proj-visual" style="--img:url('foto-modulo.png')">
               <img src="foto-modulo.png" alt="Modernização SRAN Claro LTE + upgrade de radioenlaces" loading="lazy"
                 onerror="this.style.display='none'; this.nextElementSibling.classList.add('visible');">
               <div class="img-fallback">[RF &amp; CAMPO]<br><span>foto-modulo.png</span></div>
