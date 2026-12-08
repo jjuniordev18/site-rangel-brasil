@@ -1,20 +1,40 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Rangel Brasil Silva — Redes Privadas LTE/5G
 
-# Run and deploy your AI Studio app
+Portfólio técnico de **Rangel Brasil Silva**, especialista em Private Wireless LTE/5G (Nokia NDAC/Core) e infraestrutura crítica para mineração, frotas pesadas e sites isolados.
 
-This contains everything you need to run your app locally.
+## Sobre o projeto
 
-View your app in AI Studio: https://ai.studio/apps/088cdf96-e77b-45cf-a816-a8cbf629a3d8
+Site estático de portfólio desenvolvido com HTML, CSS e JavaScript puro, servido via Vite. Apresenta perfil profissional, trajetória, certificações, casos em campo e formas de contato.
 
-## Run Locally
+## Executar localmente
 
-**Prerequisites:**  Node.js
+### Pré-requisitos
+- Node.js
 
+### Instalação e execução
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+# Instalar dependências
+npm install
+
+# Rodar em desenvolvimento (http://localhost:3000)
+npm run dev
+
+# Build de produção (gera a pasta dist/)
+npm run build
+```
+
+## Estrutura
+
+- `index.html` — página única com todo o CSS e JavaScript embutidos
+- `foto-*.png`, `sua-foto*.png` — imagens do portfólio
+- `Curriculo_Rangel_Brasil.pdf` — currículo em PDF
+- `vite.config.ts`, `tsconfig.json` — configuração Vite e TypeScript
+- `public/` — assets estáticos
+
+## Tecnologias destacadas
+
+- Redes privadas LTE/5G (Nokia NDAC/Core)
+- Roteamento e comutação (MikroTik, Cisco, DataCom DmOS)
+- Telemetria (Grafana, Zabbix)
+- Infraestrutura crítica e energia off-grid
