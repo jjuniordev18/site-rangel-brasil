@@ -3,6 +3,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: '/site-rangel-brasil/',
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
